@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product OS - מערכת הפעלה למוצר</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body:     #04040f;
+      --bg-slide:    #0a0a1a;
+      --bg-card:     #111126;
+      --border:      #1c1c40;
+      --text-primary: #e8e8ff;
+      --text-secondary: #c9c9e8;
+      --purple:      #9b72ff;
+      --blue:        #0078d4;
+      --orange:      #d4a574;
+      --yellow:      #fbbf24;
+      --green:       #3fb950;
+      --red:         #f85149;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Heebo', -apple-system, 'Segoe UI', Arial, sans-serif;
+      background: var(--bg-body);
+      padding: 40px 20px;
+      line-height: 1.8;
+      color: var(--text-primary);
+    }
+
+    .slide {
+      background: var(--bg-slide);
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto 20px;
+      padding: 70px 80px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text-primary);
+      page-break-after: always;
+      box-shadow: 0 0 40px rgba(155, 114, 255, 0.05);
+    }
+
+    h1 {
+      font-size: 48px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .hero-main {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+    }
+
+    .subtitle-extra {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-top: 20px;
+    }
+
+    .vision-container {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .vision-logo {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 40px;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+
+    .pain-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .pain-card {
+      background: var(--bg-card);
+      border-right: 4px solid var(--red);
+      padding: 28px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .pain-card h3 {
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+
+    .pain-card p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .tool-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-right: 4px solid;
+      padding: 32px;
+      border-radius: 4px;
+    }
+
+    .tool-card:nth-child(1) {
+      border-right-color: var(--purple);
+    }
+
+    .tool-card:nth-child(2) {
+      border-right-color: var(--blue);
+    }
+
+    .tool-card:nth-child(3) {
+      border-right-color: var(--green);
+    }
+
+    .tool-card:nth-child(4) {
+      border-right-color: var(--orange);
+    }
+
+    .tool-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .tool-card .tool-value {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .two-column {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .column {
+      flex: 1;
+    }
+
+    .column h3 {
+      color: var(--blue);
+    }
+
+    .column:last-child h3 {
+      color: var(--purple);
+    }
+
+    .column p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-top: 16px;
+    }
+
+    .synergy-message {
+      background: rgba(249, 115, 22, 0.08);
+      border-right: 4px solid var(--orange);
+      padding: 20px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      margin-top: 32px;
+      font-size: 15px;
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    .skills-section {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+      align-items: stretch;
+    }
+
+    .skill-col {
+      flex: 1;
+      padding: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .skill-col:last-child {
+      border-left: 1px solid rgba(155, 114, 255, 0.4);
+    }
+
+    .skill-col h3 {
+      color: var(--purple);
+      margin-bottom: 20px;
+    }
+
+    .skill-col ul {
+      list-style: none;
+      space-y: 12px;
+    }
+
+    .skill-col li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      padding-right: 16px;
+    }
+
+    .skill-col li::before {
+      content: '→ ';
+      color: var(--purple);
+      font-weight: 600;
+      margin-left: 8px;
+    }
+
+    .ecosystem {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    .ecosystem-section {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .ecosystem-section.process {
+      background: rgba(155, 114, 255, 0.08);
+      border-color: rgba(155, 114, 255, 0.3);
+    }
+
+    .ecosystem-section h3 {
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .ecosystem-section p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .ecosystem-arrow {
+      font-size: 24px;
+      color: var(--text-secondary);
+    }
+
+    .timeline {
+      margin-top: 40px;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 32px;
+      padding-right: 24px;
+    }
+
+    .timeline-number {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+      font-size: 18px;
+    }
+
+    .timeline-content {
+      flex: 1;
+      padding-top: 8px;
+    }
+
+    .timeline-content strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .timeline-content p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .file-explorer {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 24px;
+      margin-top: 40px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      overflow-x: auto;
+    }
+
+    .file-explorer .folder {
+      color: var(--purple);
+    }
+
+    .file-explorer .file {
+      color: var(--text-secondary);
+      margin-left: 20px;
+    }
+
+    .file-proof-text {
+      background: rgba(155, 114, 255, 0.08);
+      border-right: 4px solid var(--purple);
+      padding: 20px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      margin-top: 24px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .bottom-line {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .bottom-line-main {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--purple);
+      margin-bottom: 40px;
+      line-height: 1.3;
+    }
+
+    .bottom-line-text {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 4px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+
+    .bottom-line-summary {
+      background: rgba(63, 185, 80, 0.08);
+      border-right: 4px solid var(--green);
+      padding: 20px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    @media print {
+      * {
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body {
+        padding: 0;
+        margin: 0;
+      }
+      .slide {
+        max-width: 100%;
+        margin: 0 !important;
+        padding: 30px 40px !important;
+        box-shadow: none;
+        border-radius: 0;
+        page-break-after: always;
+        border: none;
+      }
+      h1, h2, h3 {
+        margin-bottom: 12px !important;
+      }
+      p {
+        margin-bottom: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SLIDE 1: VISION -->
+<div class="slide">
+  <div class="vision-container">
+    <div class="hero-main">Product OS: סטנדרט אחד. אפס פערים. מקסימום אסטרטגיה.</div>
+    <p class="hero-sub">מעבר מאפיון ידני וסיזיפי למפעל תוצרים אוטונומי, מקצועי ומסונכרן</p>
+  </div>
+</div>
+
+<!-- SLIDE 2: PAIN POINT -->
+<div class="slide">
+  <h2>המצב היום: 60% מהזמן מושקע ב"תיווך מידע" במקום בקבלת החלטות</h2>
+  <div class="pain-cards">
+    <div class="pain-card">
+      <h3>פיזור ידע ומקורות</h3>
+      <p>התחקור דורש איסוף ידני ומתיש של נתונים מ-Confluence, SharePoint ותכתובות עבר. המידע קיים, אך אינו מסונכרן.</p>
+    </div>
+    <div class="pain-card">
+      <h3>צוואר בקבוק בתיעוד</h3>
+      <p>שלב הניתוח והכתיבה הופך למשימה אדמיניסטרטיבית כבדה. המנהל מושקע ב"ניסוח גרסאות" במקום בטיב הפתרון.</p>
+    </div>
+    <div class="pain-card">
+      <h3>חוסר אחידות</h3>
+      <p>הקושי לסנכרן בין דרישות שוק, אפיון טכני ומסמכי QA יוצר פערים שמתגלים מאוחר מדי (ויקר מדי).</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3: TOOLBOX -->
+<div class="slide">
+  <h2>הכלים הנדרשים לבניית התשתית</h2>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <h3>Claude Cowork</h3>
+      <p>המהנדס הדיגיטלי: ניתוח עשרות מסמכים בו-זמנית, כתיבת איפיונים (PRD) וניתוח דאטה גולמי.</p>
+      <div class="tool-value">Claude Pro/Team</div>
+    </div>
+    <div class="tool-card">
+      <h3>Microsoft 365 Copilot</h3>
+      <p>הסורק הארגוני: גישה מלאה בתוך האפליקציות (Word/Outlook) לשליפת ידע מ-SharePoint וסיכום מיילים.</p>
+      <div class="tool-value">Native בתוך Word, Outlook, Excel</div>
+    </div>
+    <div class="tool-card">
+      <h3>timeOS</h3>
+      <p>סוכן הידע: תמלול וסיכום ישיבות והזרמת החלטות לתיקיות הפרויקט לעדכון דרישות.</p>
+      <div class="tool-value">הופך ישיבות לידע מובנה</div>
+    </div>
+    <div class="tool-card">
+      <h3>Claude Design & Napkin</h3>
+      <p>השפה הוויזואלית: יצירת תרשימי לוגיקה (Napkin) ואבות-טיפוס למסכים (Claude Design).</p>
+      <div class="tool-value">אבות-טיפוס ותרשימים</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4: SYNERGY -->
+<div class="slide">
+  <h2>חלוקת תפקידים: הסנכרון המושלם</h2>
+  <div class="two-column">
+    <div class="column">
+      <h3>Microsoft 365 Copilot — "מרכז המידע הארגוני"</h3>
+      <p style="margin-top: 16px;"><strong>התמחות:</strong> שליפה ואחזור מידע.</p>
+      <p style="margin-top: 12px;"><strong>הערך:</strong> הסוף לשיטוט ידני. מוצא בשניות "מה הוחלט מול הלקוח במייל?" או "איפה המצגת שמיכל הציגה?".</p>
+      <p style="margin-top: 12px;"><strong>היתרון הטכנולוגי:</strong> פועל Native בתוך Outlook ו-SharePoint. לא דורש פרויקט אינטגרציה מורכב ל-Confluence כדי להיות אפקטיבי ביומיום.</p>
+    </div>
+    <div class="column">
+      <h3>Claude Cowork — "מנוע החשיבה והביצוע ההנדסי"</h3>
+      <p style="margin-top: 16px;"><strong>התמחות:</strong> ניתוח עומק וייצור תוצרים.</p>
+      <p style="margin-top: 12px;"><strong>הערך:</strong> "המאחד" (The Consolidator). לוקח ייצוא נתונים מ-Confluence, משלב עם קבצי SharePoint ובונה Single Source of Truth – איפיון אחוד ללא סתירות.</p>
+      <p style="margin-top: 12px;"><strong>היתרון הטכנולוגי:</strong> הכלי היחיד שמבצע Visual QA – השוואת צילומי מסך מהפיתוח מול טקסט האיפיון לזיהוי פערים לפני עליה לאוויר.</p>
+    </div>
+  </div>
+  <div class="synergy-message">
+    השילוב שחוסך פרויקטי IT מורכבים: אחד מוצא את המידע, השני בונה ממנו מוצר
+  </div>
+</div>
+
+<!-- SLIDE 5: SKILLS & AGENTS -->
+<div class="slide">
+  <h2>תשתית העבודה: "עובדים דיגיטליים"</h2>
+
+  <div style="margin-bottom: 40px;">
+    <h3 style="color: var(--purple); margin-bottom: 16px;">סגירת הפער המקצועי (סקילים)</h3>
+    <ul style="list-style: none; padding: 0;">
+      <li style="margin-bottom: 16px; padding-right: 12px;">
+        <strong style="color: var(--text-primary); display: block;">מחקר שוק ואסטרטגיה תחרותית:</strong>
+        <span style="color: var(--text-secondary); font-size: 14px;">סריקת דוחות שוק ונתוני מתחרים בזמן אמת. הכלי מזקק את היתרונות היחסיים של הארגון ומציף פערים מול השוק כבר בשלבי המחקר הראשוניים.</span>
+      </li>
+      <li style="margin-bottom: 16px; padding-right: 12px;">
+        <strong style="color: var(--text-primary); display: block;">ניתוח נתונים והפקת תובנות:</strong>
+        <span style="color: var(--text-secondary); font-size: 14px;">עיבוד עצמאי של נתוני שימוש גולמיים לזיהוי מגמות ודפוסי התנהגות. הסוכן הופך "מספרים" להמלצות מעשיות ומייצר דשבורדים ויזואליים לקבלת החלטות אסטרטגיות במהירות.</span>
+      </li>
+      <li style="margin-bottom: 16px; padding-right: 12px;">
+        <strong style="color: var(--text-primary); display: block;">בניית דרישות מקצה לקצה:</strong>
+        <span style="color: var(--text-secondary); font-size: 14px;">יצירת מסמכי דרישות (PRD) שלמים הכוללים את כל מעטפת המידע: לוגיקה עסקית, תרחישי קצה, דרישות ביצועים וכו׳ – מה שמונע "חורים" שמתגלים רק בשלב הפיתוח.</span>
+      </li>
+      <li style="padding-right: 12px;">
+        <strong style="color: var(--text-primary); display: block;">זיהוי סתירות ושיקוף לוגי:</strong>
+        <span style="color: var(--text-secondary); font-size: 14px;">הצלבה בין דרישות חדשות לתיעוד קיים. הסוכן מתריע אם פיצ'ר חדש סותר לוגיקה קיימת או רגולציה קודמת, וחוסך סבבי תיקונים יקרים מול צוותי הפיתוח.</span>
+      </li>
+    </ul>
+  </div>
+
+  <div>
+    <h3 style="color: var(--purple); margin-bottom: 16px;">מנוע הייצור (Claude Cowork)</h3>
+    <ul style="list-style: none; padding: 0;">
+      <li style="margin-bottom: 16px; padding-right: 12px;">
+        <strong style="color: var(--text-primary); display: block;">פירוט אוטומטי לביצוע (User Stories):</strong>
+        <span style="color: var(--text-secondary); font-size: 14px;">תרגום הדרישות העסקיות בתוך ה-PRD למשימות פיתוח מפורטות, כולל הגדרת קריטריונים ברורים לאישור המוצר (Acceptance Criteria) לקיצור זמן התכנון.</span>
+      </li>
+      <li style="margin-bottom: 16px; padding-right: 12px;">
+        <strong style="color: var(--text-primary); display: block;">ייצור תוצרי תקשורת רב-דרגיים:</strong>
+        <span style="color: var(--text-secondary); font-size: 14px;">הפקה אוטומטית של מצגות (PPTX) המותאמות אישית: סיכום מנהלים (שורה תחתונה ו-ROI) מול מצגת טכנית מפורטת לצוותי הביצוע.</span>
+      </li>
+      <li style="margin-bottom: 16px; padding-right: 12px;">
+        <strong style="color: var(--text-primary); display: block;">איחוד ידע ומיחזור מסמכים:</strong>
+        <span style="color: var(--text-secondary); font-size: 14px;">ריכוז ידע ארגוני מפוזר. הסוכן יודע לקחת ערימות של מסמכי מחקר, דוחות ישנים ואפיונים חלקיים ולהפוך אותם למסמך דרישות אחד, עדכני ומדויק.</span>
+      </li>
+      <li style="padding-right: 12px;">
+        <strong style="color: var(--text-primary); display: block;">בקרת איכות ותקינות (CLAUDE.md):</strong>
+        <span style="color: var(--text-secondary); font-size: 14px;">שימוש בקובץ הנחיות פרויקטלי קבוע האוכף את "חוקי הפרויקט". הסוכן מוודא שאין חריגות מהסטנדרט הארגוני ומבצע הצלבות בין האיפיון לבין תרחישי הבדיקה.</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- SLIDE 6: ECOSYSTEM -->
+<div class="slide">
+  <h2>אקו-סיסטם משלים: השלם גדול מסך חלקיו</h2>
+  <p style="margin-bottom: 32px; font-size: 14px; color: var(--text-secondary);">תהליך העבודה הופך מידע גולמי לתוצר הנדסי מוגמר דרך שלוש שכבות:</p>
+
+  <div style="margin-bottom: 36px;">
+    <h3 style="color: var(--purple); margin-bottom: 16px;">1. קלט</h3>
+    <p style="margin-bottom: 12px; color: var(--text-secondary);"><strong>timeOS (האוזניים של הפרויקט):</strong> הופך ישיבות צוות ושיחות לקוחות לידע מובנה ומסונכרן.</p>
+    <p style="color: var(--text-secondary);"><strong>M365 Copilot (העיניים של הארגון):</strong> שולף נתונים קריטיים מהתיקיות הארגוניות ומסכם הודעות מייל לייצוא מהיר לסוכן.</p>
+  </div>
+
+  <div style="margin-bottom: 36px;">
+    <h3 style="color: var(--purple); margin-bottom: 16px;">2. עיבוד — Claude Cowork: מנוע הייצור המרכזי</h3>
+    <p style="margin-bottom: 12px; color: var(--text-secondary);">קלוד פועל כסוכן ביצועי העובד ישירות על קבצי הפרויקט שלך:</p>
+    <p style="margin-bottom: 12px; color: var(--text-secondary);"><strong>איחוד ידע ומיחזור מסמכים:</strong> ריכוז עשרות מסמכים מפוזרים (קבצי PDF, טבלאות נתונים וסריקות) ואיחודם למסמך דרישות (PRD) תקני, תוך זיהוי וביטול סתירות לוגיות בין המקורות.</p>
+    <p style="margin-bottom: 12px; color: var(--text-secondary);"><strong>בניית מצגות מותאמות אוטומטית:</strong> יצירת מצגות שלמות הנגזרות מתוך הידע המקצועי ומותאמות לקהל היעד:<br>לדרג הניהולי: תמצית מנהלים ממוקדת הכוללת ערך עסקי, יעדים ומדדי הצלחה (KPIs).<br>לצוותי הפיתוח והבדיקות: מצגת פירוט טכני הכוללת את לוגיקת המוצר, תרחישי קצה ודרישות פונקציונליות.</p>
+    <p style="margin-bottom: 12px; color: var(--text-secondary);"><strong>הפקה ישירה בתיקיות מקומיות:</strong> ייצור ושמירה של קבצי Word, Excel ומצגות מוכנים בתוך תיקיות המחשב, ללא צורך בהעתקה והדבקה ידנית.</p>
+    <div style="margin-top: 16px; padding: 16px; background: rgba(212, 165, 116, 0.08); border: 1px solid var(--border); border-radius: 4px; border-right: 4px solid var(--orange);">
+      <p style="font-size: 13px; color: var(--text-primary); font-weight: 600;">השינוי המהותי: היכולת לייצר מצגת הנהלה מדויקת ב-20 דקות מתוך האיפיון, במקום לבזבז על כך חצי יום עבודה ידני, היא המהפכה האמיתית ביעילות הצוות.</p>
+    </div>
+  </div>
+
+  <div>
+    <h3 style="color: var(--purple); margin-bottom: 16px;">3. תוצרים</h3>
+    <p style="margin-bottom: 12px; color: var(--text-secondary);"><strong>Claude Design:</strong> הופך דרישות טקסטואליות לאבות-טיפוס ויזואליים:</p>
+    <ul style="margin-bottom: 16px; margin-right: 20px; color: var(--text-secondary); font-size: 14px;">
+      <li style="margin-bottom: 6px;">מעבר הדרגתי מסקיצה ראשונית לאב-טיפוס מתקדם.</li>
+      <li style="margin-bottom: 6px;">שמירה על שפת המותג וערכות העיצוב של הארגון.</li>
+      <li>יצירת עיצובים אינטראקטיביים.</li>
+    </ul>
+    <p style="color: var(--text-secondary);"><strong>Napkin (המתרגם הוויזואלי):</strong> הופך פסקאות מורכבות לדיאגרמות לוגיות בתוך מסמכי הדרישות:</p>
+    <ul style="margin-top: 8px; margin-right: 20px; color: var(--text-secondary); font-size: 14px;">
+      <li style="margin-bottom: 6px;">תרשימי זרימת משתמש (Flowcharts).</li>
+      <li>אינפוגרפיקות של נתונים וייצוג חזותי של נתונים ומסקנות.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SLIDE 7: WORKFLOW TIMELINE -->
+<div class="slide">
+  <h2>זרימת עבודה: ממחקר אסטרטגי ועד ביצוע בשטח</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-number">1</div>
+      <div class="timeline-content">
+        <strong>מחקר שוק ותחרות</strong>
+        <p>ניתוח דוחות שוק ונתוני מתחרים בזמן אמת. זיהוי פערים בשוק וגיבוש יתרונות יחסיים להגדרת הפיצ'ר הבא.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-number">2</div>
+      <div class="timeline-content">
+        <strong>ניתוח נתונים ותובנות</strong>
+        <p>עיבוד נתוני שימוש גולמיים והפקת דשבורד מגמות. ביסוס הצורך בפיצ'ר על סמך עובדות ומסקנות עסקיות מבוססות דאטה.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-number">3</div>
+      <div class="timeline-content">
+        <strong>איפיון וסטנדרטיזציה</strong>
+        <p>כתיבת מסמך דרישות (PRD) תקני בתיקיות הפרויקט. הטמעת מדדי הצלחה, קריטריונים מדידים ודרישות מדידה טכניות כבר בשלב התכנון.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-number">4</div>
+      <div class="timeline-content">
+        <strong>תקשורת מותאמת קהלי יעד</strong>
+        <p>הפקה אוטומטית של מצגות מתוך האיפיון: יצירת תוצרים מותאמים לכל קהל יעד מתוך מסמך הדרישות המרכזי.<br>לדרג הניהולי: תמצית מנהלים ממוקדת הכוללת ערך עסקי, מדדי הצלחה ושורה תחתונה.<br>לצוותי הפיתוח והבדיקות: מפרט טכני מפורט הכולל לוגיקה הנדסית, תרחישי קצה והנחיות תחזוקה.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: FILE EXPLORER -->
+<div class="slide">
+  <h2>התוצר הסופי בתיקייה</h2>
+  <div class="file-explorer">
+    <div class="folder">project-name/</div>
+    <div class="file">├── PRD_Final.docx</div>
+    <div class="file">├── Flow_Logic.png</div>
+    <div class="file">├── QA_Report.xlsx</div>
+    <div class="file">└── Roadmap.pptx</div>
+  </div>
+  <div class="file-proof-text">
+    מעבר משעות של "עבודת כפיים" (תיעוד ועיצוב) לניהול ובקרת איכות של התוצרים.
+  </div>
+</div>
+
+<!-- SLIDE 9: BOTTOM LINE -->
+<div class="slide">
+  <div class="bottom-line">
+    <div class="bottom-line-main">
+      השורה התחתונה:<br>יעילות, איכות ושקט נפשי
+    </div>
+    <div class="bottom-line-text">
+      <strong>פתרון למבנה המבוזר:</strong> הטמעת מערכת הפעלה למוצר (Product OS) המאחדת ידע מפוזר ללא צורך בפרויקטי IT מורכבים או שינוי תשתיות.
+      <br><br>
+      <strong>סטנדרט איכות ללא פשרות:</strong> מנהל המוצר הופך למוביל אסטרטגי המנהל סוכנים דיגיטליים. הסוכנים מבצעים את "העבודה השחורה" (סנכרון, ניסוח ועיבוד ויזואלי) בדיוק הנדסי תחת בקרת המנהל.
+      <br><br>
+      <strong>מינוף השקעות קיימות:</strong> ניצול מקסימלי של כלי הארגון (Microsoft 365) בשילוב יכולות הביצוע של Claude, ללא צורך בפיתוח פנימי יקר.
+      <br><br>
+      <strong>התוצאה:</strong> צמצום טעויות אנוש, קיצור זמן ההגעה לשוק (Time to Market) ושחרור צוות המוצר להובלת ערך עסקי אמיתי.
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
